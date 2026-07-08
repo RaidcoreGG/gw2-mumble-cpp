@@ -1,23 +1,36 @@
-#ifndef MUMBLE_H
-#define MUMBLE_H
+///----------------------------------------------------------------------------------------------------
+/// Copyright (c) Raidcore.GG - Licensed under the MIT license.
+///
+/// Name         :  Mumble.h
+/// Description  :  Mumble header definitions.
+/// Authors      :  K. Bieniek
+///----------------------------------------------------------------------------------------------------
 
-struct Vector2
-{
-	float X;
-	float Y;
-};
+#pragma once
 
-struct Vector3
-{
-	float X;
-	float Y;
-	float Z;
-};
+#include <windows.h>
+
+#include <cstdint>
+#include <ws2def.h>
+#include <ws2ipdef.h>
 
 namespace Mumble
 {
+	struct Vector2
+	{
+		float X;
+		float Y;
+	};
+
+	struct Vector3
+	{
+		float X;
+		float Y;
+		float Z;
+	};
+
 	/* enums */
-	enum class EMapType : unsigned char
+	enum class EMapType : uint8_t
 	{
 		AutoRedirect,
 		CharacterCreation,
@@ -40,7 +53,7 @@ namespace Mumble
 		WvW_Lounge
 	};
 
-	enum class EMountIndex : unsigned char
+	enum class EMountIndex : uint8_t
 	{
 		None,
 		Jackal,
@@ -55,7 +68,7 @@ namespace Mumble
 		SiegeTurtle
 	};
 
-	enum class EProfession : unsigned char
+	enum class EProfession : uint8_t
 	{
 		None,
 		Guardian,
@@ -69,7 +82,7 @@ namespace Mumble
 		Revenant
 	};
 
-	enum class ERace : unsigned char
+	enum class ERace : uint8_t
 	{
 		Asura,
 		Charr,
@@ -78,7 +91,7 @@ namespace Mumble
 		Sylvari
 	};
 
-	enum class EUIScale : unsigned char
+	enum class EUIScale : uint8_t
 	{
 		Small,
 		Normal,
@@ -89,65 +102,66 @@ namespace Mumble
 	/* structs */
 	struct Identity
 	{
-		char			Name[20];
-		EProfession		Profession;
-		unsigned		Specialization;
-		ERace			Race;
-		unsigned		MapID;
-		unsigned		WorldID;
-		unsigned		TeamColorID;
-		bool			IsCommander;		// is the player currently tagged up
-		float			FOV;
-		EUIScale		UISize;
+		char        Name[20];
+		EProfession Profession;
+		uint32_t    Specialization;
+		ERace       Race;
+		uint32_t    MapID;
+		uint32_t    WorldID;
+		uint32_t    TeamColorID;
+		bool        IsCommander; // is the player currently tagged up
+		float       FOV;
+		EUIScale    UISize;
 	};
 
 	struct Compass
 	{
-		unsigned short	Width;
-		unsigned short	Height;
-		float			Rotation;			// radians
-		Vector2			PlayerPosition; 	// continent
-		Vector2			Center;				// continent
-		float			Scale;
+		uint16_t Width;
+		uint16_t Height;
+		float    Rotation;       // radians
+		Vector2  PlayerPosition; // continent
+		Vector2  Center;         // continent
+		float    Scale;
 	};
 
 	struct Context
 	{
-		unsigned char 	ServerAddress[28]; 	// contains sockaddr_in or sockaddr_in6
-		unsigned 		MapID;
-		EMapType 		MapType;
-		unsigned 		ShardID;
-		unsigned 		InstanceID;
-		unsigned 		BuildID;
-		unsigned 		IsMapOpen			: 1;
-		unsigned 		IsCompassTopRight	: 1;
-		unsigned 		IsCompassRotating	: 1;
-		unsigned 		IsGameFocused		: 1;
-		unsigned 		IsCompetitive		: 1;
-		unsigned 		IsTextboxFocused	: 1;
-		unsigned 		IsInCombat			: 1;
-		// unsigned		UNUSED1				: 1;
-		Compass 		Compass;
-		unsigned 		ProcessID;
-		EMountIndex 	MountIndex;
+		union
+		{
+			sockaddr_in  IPv4;
+			sockaddr_in6 IPv6;
+		}           ServerAddress;
+		uint32_t    MapID;
+		EMapType    MapType;
+		uint32_t    ShardID;
+		uint32_t    InstanceID;
+		uint32_t    BuildID;
+		uint32_t    IsMapOpen         : 1;
+		uint32_t    IsCompassTopRight : 1;
+		uint32_t    IsCompassRotating : 1;
+		uint32_t    IsGameFocused     : 1;
+		uint32_t    IsCompetitive     : 1;
+		uint32_t    IsTextboxFocused  : 1;
+		uint32_t    IsInCombat        : 1;
+		Compass     Compass;
+		uint32_t    ProcessID;
+		EMountIndex MountIndex;
 	};
 
 	struct Data
 	{
-		unsigned		UIVersion;
-		unsigned		UITick;
-		Vector3			AvatarPosition;
-		Vector3			AvatarFront;
-		Vector3			AvatarTop;
-		wchar_t			Name[256];
-		Vector3			CameraPosition;
-		Vector3			CameraFront;
-		Vector3			CameraTop;
-		wchar_t			Identity[256];
-		unsigned		ContextLength;
-		Context			Context;
-		wchar_t			Description[2048];
+		uint32_t UIVersion;
+		uint32_t UITick;
+		Vector3  AvatarPosition;
+		Vector3  AvatarFront;
+		Vector3  AvatarTop;
+		wchar_t  Name[256];
+		Vector3  CameraPosition;
+		Vector3  CameraFront;
+		Vector3  CameraTop;
+		wchar_t  Identity[256];
+		uint32_t ContextLength; // always 48, not the actual length of the context data
+		Context  Context;
+		wchar_t  Description[2048];
 	};
 }
-
-#endif
