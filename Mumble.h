@@ -8,11 +8,7 @@
 
 #pragma once
 
-#include <windows.h>
-
 #include <cstdint>
-#include <ws2def.h>
-#include <ws2ipdef.h>
 
 namespace Mumble
 {
@@ -126,11 +122,7 @@ namespace Mumble
 
 	struct Context
 	{
-		union
-		{
-			sockaddr_in  IPv4;
-			sockaddr_in6 IPv6;
-		}           ServerAddress;
+		uint8_t     ServerAddress[28]; // union sockaddr_in, sockaddr_in6
 		uint32_t    MapID;
 		EMapType    MapType;
 		uint32_t    ShardID;
