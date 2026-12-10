@@ -110,6 +110,20 @@ namespace Mumble
 		EUIScale    UISize;
 	};
 
+	struct IdentityV2
+	{
+		char        Name[64]; // utf-8, the full name; Identity truncates it to 19 bytes
+		EProfession Profession;
+		uint32_t    Specialization;
+		ERace       Race;
+		uint32_t    MapID;
+		uint32_t    WorldID;
+		uint32_t    TeamColorID;
+		bool        IsCommander; // is the player currently tagged up
+		float       FOV;
+		EUIScale    UISize;
+	};
+
 	struct Compass
 	{
 		uint16_t Width;
